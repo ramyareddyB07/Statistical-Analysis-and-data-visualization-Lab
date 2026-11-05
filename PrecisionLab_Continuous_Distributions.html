@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrecisionLab | Continuous Probability Distributions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#172b3a;--navy2:#203b4b;--teal:#168b83;--teal-light:#e3f4f0;--cream:#f5f5ef;--paper:#fff;--ink:#20313c;--muted:#71808a;--line:#e6eae7;--red:#d96b64;--orange:#e6a14a;--green:#319b78;--shadow:0 8px 28px rgba(24,49,61,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}.shell{display:flex;min-height:100vh}.sidebar{width:255px;background:var(--navy);color:white;padding:28px 18px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 35px}.brand-mark{width:38px;height:38px;border-radius:12px;background:#2aa69a;display:grid;place-items:center;font-weight:800;font-size:19px}.brand-name{font:800 18px Manrope}.brand-sub{font-size:10px;letter-spacing:1.4px;color:#a8bdc5;margin-top:2px}.nav-heading{font-size:10px;letter-spacing:1.5px;color:#8da4af;padding:8px 12px 12px;text-transform:uppercase}.nav-btn{width:100%;border:0;background:transparent;color:#c5d2d7;padding:13px 12px;border-radius:10px;text-align:left;display:flex;gap:11px;align-items:center;cursor:pointer;margin:3px 0;font-size:13px}.nav-btn .num{font-size:10px;color:#87a2ac;border:1px solid #49616c;border-radius:6px;padding:4px 6px}.nav-btn.active{background:#294858;color:white}.nav-btn.active .num{background:#2aa69a;border-color:#2aa69a;color:white}.side-note{margin-top:auto;background:#203b4b;border:1px solid #365463;border-radius:12px;padding:14px;color:#b8c9cf;font-size:11px;line-height:1.6}.side-note strong{color:#fff;display:block;margin-bottom:5px}.main{margin-left:255px;width:calc(100% - 255px);padding:34px clamp(20px,4vw,58px) 60px;max-width:1600px}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);font-weight:700}.status{font-size:11px;color:#668078;background:#e6f1eb;border-radius:30px;padding:8px 12px}.page-title{font:800 clamp(25px,3vw,36px) Manrope;margin:8px 0 8px;letter-spacing:-1.1px}.intro{color:var(--muted);font-size:14px;line-height:1.65;max-width:760px;margin:0 0 27px}.module{display:none}.module.active{display:block}.scenario{background:var(--navy2);color:white;border-radius:16px;padding:20px 23px;display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:22px}.scenario small{color:#a9c0c8;text-transform:uppercase;letter-spacing:1.3px;font-size:10px}.scenario h3{font:700 16px Manrope;margin:6px 0}.scenario p{margin:0;color:#c4d2d7;font-size:12px;line-height:1.5}.scenario-tag{white-space:nowrap;border:1px solid #52717e;color:#cde5e1;border-radius:9px;padding:9px 12px;font-size:11px}.layout{display:grid;grid-template-columns:minmax(270px,.82fr) minmax(0,1.5fr);gap:20px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.card h2{font:700 15px Manrope;margin:0}.card-kicker{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.1px}.field{margin-bottom:16px}.field:last-child{margin-bottom:0}.field label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;margin-bottom:7px}.unit{font-size:10px;color:#8a989f;font-weight:500}.field input{width:100%;border:1px solid #dfe6e2;border-radius:8px;padding:11px 12px;color:var(--ink);outline:none;background:#fcfdfb}.field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #168b8318}.hint{font-size:10px;color:#87949a;margin-top:5px}.error{display:none;background:#fff0ee;color:#a84640;border-radius:8px;padding:10px;font-size:11px;margin-top:12px}.results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.metric{border:1px solid var(--line);border-radius:11px;padding:13px 14px;min-height:91px}.metric .label{font-size:10px;color:var(--muted);line-height:1.4}.metric .value{font:800 20px Manrope;margin-top:8px;letter-spacing:-.5px}.metric .unit{display:block;margin-top:3px}.metric.primary{background:var(--teal-light);border-color:#cce9e2}.metric.primary .value{color:#087b71}.chart-wrap{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:14px 12px 8px}.chart-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 4px 8px;font-size:11px;font-weight:700}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:var(--muted);font-weight:500}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.chart{width:100%;height:auto;display:block;overflow:visible}.axis-label{font-size:10px;fill:#84929a}.interpretation{margin-top:14px;background:#f4f8f6;border-radius:10px;padding:13px 15px;font-size:12px;line-height:1.6;color:#4b6264}.interpretation strong{color:#176d66}.formula{margin-top:17px;border-top:1px solid var(--line);padding-top:14px}.formula summary{font-size:12px;font-weight:700;cursor:pointer;color:#42616a}.formula-content{font-size:12px;color:#687980;line-height:1.8;padding:10px 2px 0}.mathline{font-family:Georgia,serif;background:#f7f8f5;padding:8px 10px;border-radius:7px;margin:7px 0;color:#263d45;overflow-x:auto}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pill{font-size:10px;background:#f1f5f2;border-radius:30px;padding:6px 9px;color:#64766f}.footnote{font-size:11px;color:#8a969b;line-height:1.6;margin:12px 2px 0}.placeholder{border:1px dashed #cbd6d1;border-radius:15px;padding:55px 25px;text-align:center;color:#75858b;background:#fff}.placeholder strong{display:block;color:var(--ink);font:700 18px Manrope;margin-bottom:8px}
+@media(max-width:900px){.sidebar{width:215px}.main{margin-left:215px;width:calc(100% - 215px);padding:26px 20px}.layout{grid-template-columns:1fr}.results-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.shell{display:block}.sidebar{position:relative;width:100%;height:auto;padding:14px;display:block}.brand{padding:0 5px 12px}.brand-mark{width:32px;height:32px}.nav-heading,.side-note{display:none}.nav-btn{display:inline-flex;width:auto;padding:9px;margin:2px;font-size:11px}.main{margin:0;width:100%;padding:22px 14px 40px}.scenario{align-items:flex-start;flex-direction:column}.scenario-tag{white-space:normal}.results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:17px}.topline{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">∑</div><div><div class="brand-name">PrecisionLab</div><div class="brand-sub">PROBABILITY STUDIO</div></div></div>
+  <div class="nav-heading">Learning modules</div>
+  <button class="nav-btn active" data-module="normal"><span class="num">01</span> Normal Distribution</button>
+  <button class="nav-btn" data-module="exponential"><span class="num">02</span> Exponential Distribution</button>
+  <button class="nav-btn" data-module="clt"><span class="num">03</span> Central Limit Theorem</button>
+  <div class="side-note"><strong>Learn by experimenting</strong>Change the input values and watch the probability calculations and distribution curves update instantly.</div>
+</aside>
+<main class="main">
+  <div class="topline"><div class="eyebrow">Continuous probability distributions</div><div class="status">● Interactive learning environment</div></div>
+  <section id="normal" class="module active">
+    <h1 class="page-title">Normal Distribution</h1>
+    <p class="intro">Explore how measurements cluster around an average. Use a manufacturing quality-control example to estimate the proportion of shafts that meet the required diameter specifications.</p>
+    <div class="scenario"><div><small>Real-world application · Manufacturing</small><h3>Quality control for precision shaft diameters</h3><p>Shaft diameters are modelled as normally distributed around a target of 10 mm. Measurements within the specification limits are accepted.</p></div><div class="scenario-tag">Target diameter · 10 mm</div></div>
+    <div class="layout">
+      <div class="card">
+        <div class="card-head"><h2>Distribution parameters</h2><span class="card-kicker">Adjust values</span></div>
+        <div class="field"><label for="mu">Mean diameter (μ) <span class="unit">mm</span></label><input id="mu" type="number" step="0.01" value="10"></div>
+        <div class="field"><label for="sigma">Standard deviation (σ) <span class="unit">mm</span></label><input id="sigma" type="number" step="0.001" min="0.000001" value="0.05"></div>
+        <div class="two-col">
+          <div class="field"><label for="lsl">Lower limit (LSL) <span class="unit">mm</span></label><input id="lsl" type="number" step="0.01" value="9.90"></div>
+          <div class="field"><label for="usl">Upper limit (USL) <span class="unit">mm</span></label><input id="usl" type="number" step="0.01" value="10.10"></div>
+        </div>
+        <div class="field"><label for="xval">Selected diameter (x) <span class="unit">mm</span></label><input id="xval" type="number" step="0.001" value="10.03"><div class="hint">Used to calculate the probability density at a particular measurement.</div></div>
+        <div id="normalError" class="error"></div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head"><h2>Quality analysis</h2><span class="card-kicker">Live results</span></div>
+          <div class="results-grid">
+            <div class="metric primary"><div class="label">Acceptable probability</div><div class="value" id="acceptable">95.45%</div><span class="unit">Within specification</span></div>
+            <div class="metric"><div class="label">Defective percentage</div><div class="value" id="defective">4.55%</div><span class="unit">Outside specification</span></div>
+            <div class="metric"><div class="label">Density at selected x</div><div class="value" id="density">4.00</div><span class="unit">per mm</span></div>
+            <div class="metric"><div class="label">Below lower limit</div><div class="value" id="below">2.28%</div><span class="unit">Lower tail</span></div>
+            <div class="metric"><div class="label">Above upper limit</div><div class="value" id="above">2.28%</div><span class="unit">Upper tail</span></div>
+            <div class="metric"><div class="label">Z-score at x</div><div class="value" id="zscore">0.60</div><span class="unit">Standard deviations</span></div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-title"><span>Normal distribution curve</span><div class="legend"><span><i class="dot" style="background:#319b78"></i>Accepted</span><span><i class="dot" style="background:#d96b64"></i>Below</span><span><i class="dot" style="background:#e6a14a"></i>Above</span></div></div>
+            <svg id="normalChart" class="chart" viewBox="0 0 700 270" role="img" aria-label="Normal distribution curve showing acceptable and defective regions"></svg>
+          </div>
+          <div class="interpretation" id="normalInterpretation">About 95.45% of shafts are expected to fall within the specification limits.</div>
+          <details class="formula"><summary>Understand the formulas</summary><div class="formula-content">
+            <div class="mathline">f(x) = [1 / (σ√(2π))] × e<sup>−(x−μ)²/(2σ²)</sup></div>
+            <div class="mathline">P(LSL ≤ X ≤ USL) = Φ((USL−μ)/σ) − Φ((LSL−μ)/σ)</div>
+            <div class="mathline">P(X &lt; LSL) = Φ((LSL−μ)/σ)</div>
+            <div class="mathline">P(X &gt; USL) = 1 − Φ((USL−μ)/σ)</div>
+            <p>Φ (phi) is the cumulative distribution function of the standard normal distribution. The defective percentage is the sum of the two tail probabilities multiplied by 100.</p>
+          </div></details>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">Note: This is an illustrative model. A normal distribution is assumed for shaft measurements; real manufacturing data should be checked before making quality decisions.</p>
+  </section>
+
+  <section id="exponential" class="module">
+    <h1 class="page-title">Exponential Distribution</h1>
+    <p class="intro">Model the time between consecutive incoming requests in a cloud service. Explore the probability of receiving the next request within a given time or having to wait longer.</p>
+    <div class="scenario"><div><small>Real-world application · Cloud computing</small><h3>Time between incoming cloud requests</h3><p>Assume requests arrive at a constant average rate. The exponential distribution models the waiting time between consecutive arrivals.</p></div><div class="scenario-tag">Example rate · 12 requests/min</div></div>
+    <div class="layout">
+      <div class="card">
+        <div class="card-head"><h2>Arrival parameters</h2><span class="card-kicker">Adjust values</span></div>
+        <div class="field"><label for="lambda">Arrival rate (λ) <span class="unit">requests / minute</span></label><input id="lambda" type="number" min="0.000001" step="1" value="12"><div class="hint">The rate is converted to requests per second for calculations.</div></div>
+        <div class="field"><label for="timeT">Time threshold (t) <span class="unit">seconds</span></label><input id="timeT" type="number" min="0" step="0.5" value="5"></div>
+        <div class="card-head" style="margin:22px 0 13px"><h2>Memoryless property</h2><span class="pill">Conditional probability</span></div>
+        <div class="two-col">
+          <div class="field"><label for="t1">Elapsed time (t₁) <span class="unit">seconds</span></label><input id="t1" type="number" min="0" step="0.5" value="5"></div>
+          <div class="field"><label for="t2">Total time (t₂) <span class="unit">seconds</span></label><input id="t2" type="number" min="0" step="0.5" value="10"></div>
+        </div>
+        <div class="hint">Calculate the chance of waiting beyond t₂, given that no request arrived during the first t₁ seconds. Ensure t₂ ≥ t₁.</div>
+        <div id="expError" class="error"></div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head"><h2>Waiting-time analysis</h2><span class="card-kicker">Live results</span></div>
+          <div class="results-grid">
+            <div class="metric primary"><div class="label">Mean inter-arrival time</div><div class="value" id="expMean">5.00</div><span class="unit">seconds</span></div>
+            <div class="metric"><div class="label">Variance</div><div class="value" id="expVariance">25.00</div><span class="unit">seconds²</span></div>
+            <div class="metric"><div class="label">Density at t</div><div class="value" id="expDensity">0.0736</div><span class="unit">per second</span></div>
+            <div class="metric"><div class="label">Arrives within t · P(T ≤ t)</div><div class="value" id="expCDF">63.21%</div><span class="unit">Cumulative probability</span></div>
+            <div class="metric"><div class="label">Waits beyond t · P(T &gt; t)</div><div class="value" id="expSurvival">36.79%</div><span class="unit">Survival probability</span></div>
+            <div class="metric"><div class="label">Conditional · P(T &gt; t₂ | T &gt; t₁)</div><div class="value" id="expConditional">36.79%</div><span class="unit">Memoryless probability</span></div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-title"><span>Exponential probability density</span><div class="legend"><span><i class="dot" style="background:#319b78"></i>Within t</span><span><i class="dot" style="background:#e6a14a"></i>Beyond t</span></div></div>
+            <svg id="expChart" class="chart" viewBox="0 0 700 270" role="img" aria-label="Exponential density curve showing cumulative and survival regions"></svg>
+          </div>
+          <div class="interpretation" id="expInterpretation">With an average rate of 12 requests per minute, the mean time between requests is 5 seconds.</div>
+          <details class="formula"><summary>Understand the formulas</summary><div class="formula-content">
+            <div class="mathline">λ per second = λ per minute / 60</div>
+            <div class="mathline">f(t) = λe<sup>−λt</sup> &nbsp; (t ≥ 0)</div>
+            <div class="mathline">P(T ≤ t) = 1 − e<sup>−λt</sup></div>
+            <div class="mathline">P(T &gt; t) = e<sup>−λt</sup></div>
+            <div class="mathline">P(T &gt; t₂ | T &gt; t₁) = e<sup>−λ(t₂−t₁)</sup></div>
+            <p>The exponential model assumes a constant-rate Poisson arrival process. Its memoryless property means that the elapsed waiting time does not change the distribution of the remaining wait.</p>
+          </div></details>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">Important: Inter-arrival time means the time between two consecutive request arrivals. It is not the server's response time or request-processing time.</p>
+  </section>
+  <section id="clt" class="module">
+    <h1 class="page-title">Central Limit Theorem</h1>
+    <p class="intro">A key idea that connects probability distributions to statistical inference.</p>
+    <div class="placeholder"><strong>Coming next</strong>This learning module will include an interactive sampling simulation, sample-mean distribution, and a visual explanation of the Central Limit Theorem.</div>
+  </section>
+</main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b===btn));
+  document.querySelectorAll('.module').forEach(m=>m.classList.toggle('active',m.id===btn.dataset.module));
+}));
+const erf = x => {
+  const sign=x<0?-1:1; x=Math.abs(x);
+  const a1=.254829592,a2=-.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=.3275911;
+  const t=1/(1+p*x);
+  return sign*(1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x));
+};
+const cdf=z=>(1+erf(z/Math.sqrt(2)))/2;
+const normalPdf=(x,mu,s)=>Math.exp(-.5*((x-mu)/s)**2)/(s*Math.sqrt(2*Math.PI));
+const pct=x=>(x*100).toFixed(2)+'%';
+const fmt=(x,d=4)=>Number(x).toFixed(d);
+function drawNormal(mu,s,lsl,usl,x){
+ const svg=$('normalChart'),W=700,H=270,L=48,R=18,T=18,B=38,base=H-B;
+ const min=Math.min(mu-4*s,lsl-1.2*s),max=Math.max(mu+4*s,usl+1.2*s);
+ const X=v=>L+(v-min)/(max-min)*(W-L-R), ymax=normalPdf(mu,mu,s)*1.12,Y=v=>base-normalPdf(v,mu,s)/ymax*(base-T);
+ const pts=Array.from({length:241},(_,i)=>{let v=min+(max-min)*i/240;return [X(v),Y(v)]});
+ const path=arr=>arr.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+ const area=(a,b,color)=>{let arr=pts.filter((p,i)=>{let v=min+(max-min)*i/240;return v>=a&&v<=b});if(arr.length<2)return '';return `<path d="${path([[X(a),base],...arr,[X(b),base]])} Z" fill="${color}" opacity=".25"/>`};
+ let d=path(pts),markers=[{v:lsl,label:'LSL',c:'#d96b64'},{v:mu,label:'Mean',c:'#168b83'},{v:usl,label:'USL',c:'#e6a14a'},{v:x,label:'x',c:'#293d8e'}];
+ let grid=[.25,.5,.75,1].map(k=>{let y=base-k*(base-T);return `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#edf0ed"/><text x="${L-8}" y="${y+3}" text-anchor="end" class="axis-label">${(ymax*k).toFixed(1)}</text>`}).join('');
+ let ticks=Array.from({length:5},(_,i)=>{let v=min+(max-min)*i/4;return `<line x1="${X(v)}" y1="${base}" x2="${X(v)}" y2="${base+4}" stroke="#9ba9a7"/><text x="${X(v)}" y="${base+18}" text-anchor="middle" class="axis-label">${v.toFixed(3)}</text>`}).join('');
+ let lines=markers.map(m=>`<line x1="${X(m.v)}" y1="${Y(m.v)}" x2="${X(m.v)}" y2="${base}" stroke="${m.c}" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${X(m.v)}" y="${Math.max(12,Y(m.v)-9)}" text-anchor="middle" font-size="10" font-weight="700" fill="${m.c}">${m.label}</text>`).join('');
+ svg.innerHTML=`${grid}${area(min,lsl,'#d96b64')}${area(lsl,usl,'#319b78')}${area(usl,max,'#e6a14a')}<path d="${d}" fill="none" stroke="#168b83" stroke-width="3" stroke-linecap="round"/>${lines}<line x1="${L}" y1="${base}" x2="${W-R}" y2="${base}" stroke="#aebbb7"/>${ticks}<text x="${W/2}" y="${H-3}" text-anchor="middle" class="axis-label">Shaft diameter (mm)</text>`;
+}
+function updateNormal(){
+ const mu=+$('mu').value,s=+$('sigma').value,l=+$('lsl').value,u=+$('usl').value,x=+$('xval').value,err=$('normalError');
+ if(![mu,s,l,u,x].every(Number.isFinite)||s<=0||l>=u){err.style.display='block';err.textContent='Enter finite values, ensure standard deviation is greater than zero, and set the lower limit below the upper limit.';return}
+ err.style.display='none';
+ const pl=cdf((l-mu)/s),pu=1-cdf((u-mu)/s),ok=1-pl-pu,z=(x-mu)/s,d=normalPdf(x,mu,s);
+ $('acceptable').textContent=pct(ok);$('defective').textContent=pct(pl+pu);$('density').textContent=fmt(d,3);$('below').textContent=pct(pl);$('above').textContent=pct(pu);$('zscore').textContent=fmt(z,2);
+ $('normalInterpretation').innerHTML=`Approximately <strong>${pct(ok)}</strong> of shafts are expected to meet the specification (${l.toFixed(3)} mm to ${u.toFixed(3)} mm). About <strong>${pct(pl+pu)}</strong> may be defective: ${pct(pl)} below the lower limit and ${pct(pu)} above the upper limit.`;
+ drawNormal(mu,s,l,u,x);
+}
+function drawExp(rate,t){
+ const svg=$('expChart'),W=700,H=270,L=48,R=18,T=18,B=38,base=H-B,maxX=Math.max(5/rate,t*1.7,1);
+ const X=v=>L+v/maxX*(W-L-R),f=v=>rate*Math.exp(-rate*v),ymax=rate*1.12,Y=v=>base-f(v)/ymax*(base-T);
+ const pts=Array.from({length:241},(_,i)=>{let v=maxX*i/240;return [X(v),Y(v)]});
+ const path=arr=>arr.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+ const area=(a,b,color)=>{let arr=pts.filter((p,i)=>{let v=maxX*i/240;return v>=a&&v<=b});if(arr.length<2)return '';return `<path d="${path([[X(a),base],...arr,[X(b),base]])} Z" fill="${color}" opacity=".27"/>`};
+ let grid=[.25,.5,.75,1].map(k=>{let y=base-k*(base-T);return `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#edf0ed"/>`}).join('');
+ let ticks=Array.from({length:5},(_,i)=>{let v=maxX*i/4;return `<line x1="${X(v)}" y1="${base}" x2="${X(v)}" y2="${base+4}" stroke="#9ba9a7"/><text x="${X(v)}" y="${base+18}" text-anchor="middle" class="axis-label">${v.toFixed(1)}</text>`}).join('');
+ svg.innerHTML=`${grid}${area(0,t,'#319b78')}${area(t,maxX,'#e6a14a')}<path d="${path(pts)}" fill="none" stroke="#168b83" stroke-width="3" stroke-linecap="round"/><line x1="${X(t)}" y1="${Y(t)}" x2="${X(t)}" y2="${base}" stroke="#d18b35" stroke-width="1.8" stroke-dasharray="5 4"/><text x="${Math.min(W-R-10,X(t)+5)}" y="${Math.max(14,Y(t)-9)}" font-size="10" fill="#b47728" font-weight="700">t = ${t}s</text><line x1="${L}" y1="${base}" x2="${W-R}" y2="${base}" stroke="#aebbb7"/>${ticks}<text x="${W/2}" y="${H-3}" text-anchor="middle" class="axis-label">Waiting time (seconds)</text>`;
+}
+function updateExponential(){
+ const lm=+$('lambda').value,t=+$('timeT').value,t1=+$('t1').value,t2=+$('t2').value,err=$('expError');
+ if(![lm,t,t1,t2].every(Number.isFinite)||lm<=0||t<0||t1<0||t2<t1){err.style.display='block';err.textContent='Enter a positive arrival rate, non-negative times, and ensure total time t₂ is greater than or equal to elapsed time t₁.';return}
+ err.style.display='none';
+ const r=lm/60,mean=1/r,variance=1/(r*r),density=r*Math.exp(-r*t),cdfv=1-Math.exp(-r*t),surv=Math.exp(-r*t),conditional=Math.exp(-r*(t2-t1));
+ $('expMean').textContent=fmt(mean,2);$('expVariance').textContent=fmt(variance,2);$('expDensity').textContent=fmt(density,5);$('expCDF').textContent=pct(cdfv);$('expSurvival').textContent=pct(surv);$('expConditional').textContent=pct(conditional);
+ $('expInterpretation').innerHTML=`At <strong>${lm} requests per minute</strong> (λ = ${fmt(r,3)} requests/second), the average time between consecutive requests is <strong>${fmt(mean,2)} seconds</strong>. The probability that the next request arrives within ${t} seconds is <strong>${pct(cdfv)}</strong>. Even after waiting ${t1} seconds, the probability of waiting beyond ${t2} seconds in total is <strong>${pct(conditional)}</strong> — the memoryless property depends only on the additional interval (${fmt(t2-t1,2)} seconds).`;
+ drawExp(r,t);
+}
+['mu','sigma','lsl','usl','xval'].forEach(id=>$(id).addEventListener('input',updateNormal));
+['lambda','timeT','t1','t2'].forEach(id=>$(id).addEventListener('input',updateExponential));
+updateNormal();updateExponential();
+</script>
+</body>
+</html>
