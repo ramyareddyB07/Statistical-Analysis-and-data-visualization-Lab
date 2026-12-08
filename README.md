@@ -1,5 +1,5 @@
-#Program 1 – Probability Computation, Conditional Probability and Bayes' Theorem
-##Observation:
+# Program 1 – Probability Computation, Conditional Probability and Bayes' Theorem
+## Observation:
 
 In this program, I learned how to calculate probabilities using coin tosses and dice experiments. I observed that the probability of getting two heads when tossing two coins is 0.25. I also verified the addition rule of probability using a dice experiment.
 
@@ -7,8 +7,8 @@ Through simulation, I observed that the experimental probability of getting a he
 
 The graph clearly shows that as the number of trials increases, the experimental probability gets closer to the actual probability. Thus, the program helped me understand probability rules and the Law of Large Numbers.
 
-#Program 2 – Discrete Probability Distributions
-##Observation:
+# Program 2 – Discrete Probability Distributions
+## Observation:
 
 In this program, I studied three discrete probability distributions: Binomial, Poisson and Geometric distributions.
 
@@ -54,8 +54,8 @@ This is a web application developed for our lab assignment. It is based on discr
 ## 7. What I Learned
 While doing this project, I learned more about discrete probability distributions and how their formulas are used in calculations.This project helped me connect the concepts I learned in class with their practical application.
 
-#Program 3
-##Continuous Probability Distributions
+# Program 3
+## Continuous Probability Distributions
 
 ## 1. Project Title
 Continuous Probability Distributions
@@ -90,8 +90,8 @@ This is a web application made for our lab assignment. It is based on continuous
 ## 7. What I Learned
 By doing this project, I learned about Normal Distribution, Exponential Distribution and Central Limit Theorem. I also understood how they are used in real-life situations. This project helped me understand the topics better by doing calculations and viewing graphs.
 
-#Program 4 – Curve Fitting by Method of Least Squares
-##Observation:
+# Program 4 – Curve Fitting by Method of Least Squares
+## Observation:
 
 In this program, I performed curve fitting using four different methods: Linear, Quadratic, Exponential and Power curve fitting.
 
@@ -103,8 +103,8 @@ From these results, I observed that the Exponential curve gave the best fit amon
 
 Thus, I understood how the method of least squares is used to find the best-fitting curve for a given dataset.
 
-#Program 5 – Correlation Analysis and Lines of Regression
-##Observation:
+# Program 5 – Correlation Analysis and Lines of Regression
+## Observation:
 
 In this program, I studied the relationship between study hours and exam marks using Pearson correlation, Spearman rank correlation and regression analysis.
 
