@@ -115,3 +115,129 @@ I calculated both regression equations and used the regression line to predict t
 I also calculated the Spearman rank correlation coefficient, which was approximately 0.8424, showing a strong positive relationship between the two sets of rankings.
 
 The graphs helped me understand the relationship between the variables, the regression lines and the difference between actual and predicted values. Hence, I understood how correlation and regression are useful for analysing data and making predictions.
+
+## Program 6 – Sampling Distributions, Z-Test and Confidence Intervals
+
+### Observation:
+
+In this program, I studied sampling distributions, standard error, Z-test and confidence intervals using sample data.
+
+I calculated the standard error to understand how much the sample mean varies from the population mean. I also performed a Z-test to check whether the sample mean differs significantly from the given population mean.
+
+I constructed confidence intervals at different confidence levels to estimate the range within which the population mean is expected to lie.
+
+The graphs helped me understand the sampling distribution, confidence intervals and the effect of sample size on estimation accuracy. Hence, I understood how Z-tests and confidence intervals are useful for statistical analysis and decision-making.
+
+---
+
+## Program 7 – Student's t-Test and Chi-Square Test
+
+### Observation:
+
+In this program, I studied hypothesis testing using Student's t-test and Chi-square test.
+
+I applied the one-sample, two-sample and paired t-tests to compare sample means and understand whether the differences between them were statistically significant.
+
+I also performed the Chi-square goodness-of-fit test and test of independence to analyse categorical data and check whether the observed frequencies differed from the expected frequencies.
+
+The results helped me understand the role of test statistics, p-values and degrees of freedom in hypothesis testing. Hence, I learned how t-tests and Chi-square tests are useful for comparing data and identifying significant differences or associations.
+
+---
+
+## Program 8 – Time Series Analysis, Decomposition, Smoothing and ARMA Modelling
+
+### Observation:
+
+In this program, I studied time series data using decomposition, smoothing methods, stationarity testing and ARMA modelling.
+
+I analysed the different components of time series data, including trend, seasonality, cyclical variations and irregular variations.
+
+I applied smoothing techniques to reduce short-term fluctuations and understand the underlying pattern in the data. I also performed stationarity testing to check whether the statistical properties of the time series remained consistent over time.
+
+Finally, I studied ARMA-based modelling to understand how past observations and errors can be used for forecasting future values.
+
+The graphs helped me understand trends, seasonal patterns, smoothed data and forecast behaviour. Hence, I learned how time series analysis is useful for studying historical patterns and predicting future values.
+
+## OE1 – Spam Detection Using Naive Bayes
+
+### Observation:
+
+In this program, I studied email and SMS spam detection using Bayes' theorem and the Naive Bayes classification algorithm.
+
+I analysed the dataset and observed that most of the messages belonged to the ham category, while the remaining messages were classified as spam.
+
+I trained a Naive Bayes model to classify messages as spam or ham. I evaluated the model using accuracy, precision, recall, F1-score and a confusion matrix.
+
+The results showed that the model achieved an accuracy of approximately 98.48%, indicating good classification performance.
+
+The graphs helped me understand the distribution of spam and ham messages and the performance of the classification model. Hence, I learned how probability and machine learning can be used for spam detection.
+
+---
+
+## OE2 – Manufacturing Quality Control Using Probability Distributions
+
+### Observation:
+
+In this program, I studied manufacturing quality control using probability distributions and statistical analysis.
+
+I analysed the number of defects occurring during the manufacturing process using the Poisson distribution. I calculated the mean, variance and probability of defects to understand the quality of production.
+
+The calculated mean number of defects was approximately 2.96, and the variance was approximately 2.712. I also calculated the required probability using the Poisson distribution.
+
+The graphs helped me understand the distribution of defects and the behaviour of the manufacturing process. Hence, I learned how probability distributions can be used to monitor product quality and identify manufacturing issues.
+
+---
+
+## OE3 – House Price Prediction Using Correlation and Regression
+
+### Observation:
+
+In this program, I studied the relationship between house features and their selling prices using correlation analysis, curve fitting and regression.
+
+I analysed the dataset to understand how different factors, such as area and other property features, influence house prices.
+
+I calculated correlation coefficients to identify relationships between the variables and applied regression analysis to predict house prices based on the given features.
+
+The graphs helped me understand the relationship between the variables, the fitted regression line and the difference between actual and predicted prices. Hence, I learned how statistical analysis and regression can be used for house price prediction.
+
+---
+
+## OE4 – Student Performance Analysis Using Statistical Tests
+
+### Observation:
+
+In this program, I studied student performance using statistical methods such as Z-test, t-test, Chi-square test, correlation and regression.
+
+I analysed student data to understand the relationship between different factors and academic performance.
+
+I applied hypothesis testing to compare student performance and identify statistically significant differences. I also used correlation and regression to study relationships between variables and predict performance.
+
+The graphs helped me understand the distribution of student marks and the relationships between different factors. Hence, I learned how statistical methods can be used to analyse academic performance and support data-driven decisions.
+
+---
+
+## OE5 – Stock Market Analysis and Forecasting
+
+### Observation:
+
+In this program, I studied stock market data using log returns, distribution analysis, stationarity testing and ARIMA forecasting.
+
+I analysed historical stock prices and calculated log returns to understand changes in stock values over time.
+
+I studied the distribution of returns and performed stationarity analysis to understand the behaviour of the time series data. I also used ARIMA modelling to forecast future stock values.
+
+The graphs helped me understand stock price movements, fluctuations, trends and forecast values. Hence, I learned how time series analysis can be used to study financial data and predict future trends.
+
+---
+
+## OE6 – COVID-19 Data Analysis Using Statistical Modelling
+
+### Observation:
+
+In this program, I studied COVID-19 data using probability distributions, Bayesian analysis, hypothesis testing, regression and time series analysis.
+
+I analysed the available data to understand the changes in COVID-19 cases and identify important patterns.
+
+I applied statistical methods to study probabilities, compare data and understand relationships between different variables. I also used time series analysis to observe trends in the number of cases over time.
+
+The graphs helped me understand the distribution of cases, trends and changes in the data. Hence, I learned how statistical analysis can be used to study epidemic data and support data-driven decision-making.
